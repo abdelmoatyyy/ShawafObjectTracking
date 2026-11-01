@@ -25,25 +25,25 @@ Each video shows the same clip tracked by all four trackers side by side: ByteTr
 
 ## Results
 
-All numbers are on the **second half** of the MOT17 (7 sequences) and MOT20 (4 sequences) training sets, computed with the official [TrackEval](https://github.com/JonathonLuiten/TrackEval). They use the tuned thresholds plus linear interpolation of gaps of 20 frames or fewer. Higher is better, except for IDSW, FP and FN. **Bold** marks the best value in each column.
+All numbers are on the **second half** of the MOT17 (7 sequences) and MOT20 (4 sequences) training sets, computed with the official [TrackEval](https://github.com/JonathonLuiten/TrackEval). They use the tuned thresholds plus linear interpolation of gaps of 20 frames or fewer. Higher is better, except for FP and FN. **Bold** marks the best value in each column.
 
 ### MOT17 (val-half)
 
-| Tracker | HOTA ↑ | DetA ↑ | AssA ↑ | MOTA ↑ | IDF1 ↑ | IDSW ↓ | FP ↓ | FN ↓ |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| ByteTrack  | 64.44 | 62.23 | 67.53 | 67.37 | 74.44 | 185 | 5,087 | 12,313 |
-| TrackTrack | 64.65 | 61.46 | 68.66 | 65.79 | 74.42 | **148** | 6,006 | 12,280 |
-| **CAT**    | **67.27** | 63.03 | **72.51** | 67.61 | **78.45** | 157 | 6,776 | **10,521** |
-| BoT-SORT   | 66.97 | **63.44** | 71.35 | **69.23** | 77.30 | 150 | **4,659** | 11,772 |
+| Tracker | HOTA ↑ | DetA ↑ | AssA ↑ | MOTA ↑ | IDF1 ↑ | FP ↓ | FN ↓ |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| ByteTrack  | 64.44 | 62.23 | 67.53 | 67.37 | 74.44 | 5,087 | 12,313 |
+| TrackTrack | 64.65 | 61.46 | 68.66 | 65.79 | 74.42 | 6,006 | 12,280 |
+| **CAT**    | **67.27** | 63.03 | **72.51** | 67.61 | **78.45** | 6,776 | **10,521** |
+| BoT-SORT   | 66.97 | **63.44** | 71.35 | **69.23** | 77.30 | **4,659** | 11,772 |
 
 ### MOT20 (val-half)
 
-| Tracker | HOTA ↑ | DetA ↑ | AssA ↑ | MOTA ↑ | IDF1 ↑ | IDSW ↓ | FP ↓ | FN ↓ |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| ByteTrack  | 69.71 | 72.60 | 67.17 | 87.61 | 83.26 | 945 | **20,496** | 54,777 |
-| TrackTrack | 70.02 | 73.43 | 67.03 | 87.42 | 81.90 | 1,160 | 26,105 | 50,104 |
-| **CAT**    | **72.44** | 73.65 | **71.49** | 88.06 | **86.56** | **821** | 29,412 | **43,213** |
-| BoT-SORT   | 70.80 | **73.71** | 68.25 | **88.09** | 83.64 | 1,154 | 28,448 | 43,632 |
+| Tracker | HOTA ↑ | DetA ↑ | AssA ↑ | MOTA ↑ | IDF1 ↑ | FP ↓ | FN ↓ |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| ByteTrack  | 69.71 | 72.60 | 67.17 | 87.61 | 83.26 | **20,496** | 54,777 |
+| TrackTrack | 70.02 | 73.43 | 67.03 | 87.42 | 81.90 | 26,105 | 50,104 |
+| **CAT**    | **72.44** | 73.65 | **71.49** | 88.06 | **86.56** | 29,412 | **43,213** |
+| BoT-SORT   | 70.80 | **73.71** | 68.25 | **88.09** | 83.64 | 28,448 | 43,632 |
 
 <p align="center">
   <img src="assets/hota_comparison.png" width="820" alt="HOTA per tracker on MOT17 and MOT20, default vs tuned vs tuned plus interpolation">
@@ -59,32 +59,32 @@ All numbers are on the **second half** of the MOT17 (7 sequences) and MOT20 (4 s
 <details>
 <summary><b>Full ablation table (default / tuned / tuned+interp)</b></summary>
 
-| Dataset | Tracker | Setting | HOTA | IDF1 | MOTA | IDSW |
-|---|---|---|---:|---:|---:|---:|
-| MOT17 | ByteTrack | default | 64.18 | 74.37 | 64.09 | 141 |
-| MOT17 | ByteTrack | tuned | 64.03 | 74.06 | 66.59 | 190 |
-| MOT17 | ByteTrack | tuned+interp | 64.44 | 74.44 | 67.37 | 185 |
-| MOT17 | TrackTrack | default | 64.52 | 74.95 | 63.95 | 109 |
-| MOT17 | TrackTrack | tuned | 64.40 | 74.41 | 66.09 | 198 |
-| MOT17 | TrackTrack | tuned+interp | 64.65 | 74.42 | 65.79 | 148 |
-| MOT17 | CAT | default | 66.68 | 78.21 | 67.32 | 152 |
-| MOT17 | CAT | tuned | 66.70 | 78.06 | 67.06 | 180 |
-| MOT17 | CAT | tuned+interp | 67.27 | 78.45 | 67.61 | 157 |
-| MOT17 | BoT-SORT | default | 65.52 | 75.89 | 65.79 | 97 |
-| MOT17 | BoT-SORT | tuned | 66.37 | 76.78 | 68.31 | 165 |
-| MOT17 | BoT-SORT | tuned+interp | 66.97 | 77.30 | 69.23 | 150 |
-| MOT20 | ByteTrack | default | 69.40 | 83.07 | 86.94 | 1035 |
-| MOT20 | ByteTrack | tuned | 69.40 | 83.07 | 86.94 | 1035 |
-| MOT20 | ByteTrack | tuned+interp | 69.71 | 83.26 | 87.61 | 945 |
-| MOT20 | TrackTrack | default | 69.41 | 81.24 | 86.55 | 1913 |
-| MOT20 | TrackTrack | tuned | 69.85 | 81.96 | 86.96 | 1452 |
-| MOT20 | TrackTrack | tuned+interp | 70.02 | 81.90 | 87.42 | 1160 |
-| MOT20 | CAT | default | 71.61 | 85.90 | 86.73 | 1144 |
-| MOT20 | CAT | tuned | 72.24 | 86.46 | 87.66 | 915 |
-| MOT20 | CAT | tuned+interp | 72.44 | 86.56 | 88.06 | 821 |
-| MOT20 | BoT-SORT | default | 70.29 | 83.23 | 87.34 | 1102 |
-| MOT20 | BoT-SORT | tuned | 70.53 | 83.56 | 87.53 | 1309 |
-| MOT20 | BoT-SORT | tuned+interp | 70.80 | 83.64 | 88.09 | 1154 |
+| Dataset | Tracker | Setting | HOTA | IDF1 | MOTA |
+|---|---|---|---:|---:|---:|
+| MOT17 | ByteTrack | default | 64.18 | 74.37 | 64.09 |
+| MOT17 | ByteTrack | tuned | 64.03 | 74.06 | 66.59 |
+| MOT17 | ByteTrack | tuned+interp | 64.44 | 74.44 | 67.37 |
+| MOT17 | TrackTrack | default | 64.52 | 74.95 | 63.95 |
+| MOT17 | TrackTrack | tuned | 64.40 | 74.41 | 66.09 |
+| MOT17 | TrackTrack | tuned+interp | 64.65 | 74.42 | 65.79 |
+| MOT17 | CAT | default | 66.68 | 78.21 | 67.32 |
+| MOT17 | CAT | tuned | 66.70 | 78.06 | 67.06 |
+| MOT17 | CAT | tuned+interp | 67.27 | 78.45 | 67.61 |
+| MOT17 | BoT-SORT | default | 65.52 | 75.89 | 65.79 |
+| MOT17 | BoT-SORT | tuned | 66.37 | 76.78 | 68.31 |
+| MOT17 | BoT-SORT | tuned+interp | 66.97 | 77.30 | 69.23 |
+| MOT20 | ByteTrack | default | 69.40 | 83.07 | 86.94 |
+| MOT20 | ByteTrack | tuned | 69.40 | 83.07 | 86.94 |
+| MOT20 | ByteTrack | tuned+interp | 69.71 | 83.26 | 87.61 |
+| MOT20 | TrackTrack | default | 69.41 | 81.24 | 86.55 |
+| MOT20 | TrackTrack | tuned | 69.85 | 81.96 | 86.96 |
+| MOT20 | TrackTrack | tuned+interp | 70.02 | 81.90 | 87.42 |
+| MOT20 | CAT | default | 71.61 | 85.90 | 86.73 |
+| MOT20 | CAT | tuned | 72.24 | 86.46 | 87.66 |
+| MOT20 | CAT | tuned+interp | 72.44 | 86.56 | 88.06 |
+| MOT20 | BoT-SORT | default | 70.29 | 83.23 | 87.34 |
+| MOT20 | BoT-SORT | tuned | 70.53 | 83.56 | 87.53 |
+| MOT20 | BoT-SORT | tuned+interp | 70.80 | 83.64 | 88.09 |
 
 </details>
 
