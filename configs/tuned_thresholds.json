@@ -1,0 +1,15 @@
+{
+  "_note": "Thresholds selected by HOTA on the first half of each MOT train sequence. All other parameters are the papers' MOT17/MOT20 defaults (see DEFAULTS in mot_pipeline.py). min_conf = 0.1 for every tracker.",
+  "MOT17": {
+    "ByteTrack":  {"track_thresh": 0.5, "match_thresh": 0.9},
+    "TrackTrack": {"det_thr": 0.5, "init_thr": 0.6, "match_thr": 0.65},
+    "CAT":        {"tc_threshold": 0.2, "iou_threshold": 0.15},
+    "BoT-SORT":   {"track_high_thresh": 0.5, "new_track_thresh": 0.6, "match_thresh": 0.8}
+  },
+  "MOT20": {
+    "ByteTrack":  {"track_thresh": 0.6, "match_thresh": 0.7},
+    "TrackTrack": {"det_thr": 0.6, "init_thr": 0.6, "match_thr": 0.55},
+    "CAT":        {"tc_threshold": 0.3, "iou_threshold": 0.3},
+    "BoT-SORT":   {"track_high_thresh": 0.5, "new_track_thresh": 0.6, "match_thresh": 0.7}
+  }
+}

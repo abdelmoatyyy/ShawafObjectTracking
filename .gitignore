@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+venv/
+# data, weights and generated outputs
+data/
+weights/
+*.pt
+repos/
+pkgs/
+det_cache*/
+gt/
+trk_tune/
+trk_val/
+outputs/
