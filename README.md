@@ -133,6 +133,30 @@ When CMC is precomputed (or moved to the GPU), CAT is the fastest full pipeline 
 | Tune (first half) | `1 … N/2` |
 | Evaluate (second half) | `N/2 + 2 … N` (one frame gap, as in ByteTrack/BoT-SORT) |
 
+## ShawafHybrid (new tracker)
+
+<sub>Everything for this tracker lives in [`shawaf_hybrid/`](shawaf_hybrid): code, notebook, design notes, tests and results.</sub>
+
+**ShawafHybrid** is a motion-only tracker built on CAT, with all tracks stored in arrays. Optional parts from
+TrackTrack and BoT-SORT are switched on only if they raise first-half HOTA by at least 0.10, and **FastCMC** replaces
+the CPU sparse-optical-flow camera motion for live use. Same detector, detections, camera motion and half-split
+protocol as the tables above.
+
+| Val-half, tuned (online) | HOTA ↑ | AssA ↑ | MOTA ↑ | IDF1 ↑ | IDSW ↓ | Tracker FPS ↑ |
+|---|---:|---:|---:|---:|---:|---:|
+| MOT17 · **ShawafHybrid** | **66.86** | **72.13** | **67.51** | 77.93 | **171** | **506** |
+| MOT17 · CAT | 66.70 | 72.06 | 67.06 | **78.06** | 180 | 235 |
+| MOT20 · **ShawafHybrid** | **72.24** | **71.34** | **87.66** | **86.46** | **915** | **136** |
+| MOT20 · CAT | 72.24 | 71.34 | 87.66 | 86.46 | 915 | 52 |
+
+- **MOT17:** height-modulated IoU and the gate before assignment were selected. With interpolation ShawafHybrid
+  reaches **67.57 HOTA**, against 67.27 for CAT.
+- **MOT20:** no optional part passed, so ShawafHybrid gives exactly CAT's tracks, **2.6× faster**.
+- **Live pipeline:** with FastCMC (about 5 ms per frame instead of about 23 ms), ShawafHybrid runs end to end at
+  **48 FPS on MOT17-04 and 32 FPS on crowded MOT20-05** on a T4, with no loss in HOTA (67.05 on MOT17, 72.19 on MOT20).
+
+Full results, the selection log, FastCMC checks and latency tables: [`shawaf_hybrid/README.md`](shawaf_hybrid/README.md).
+
 ## Installation
 
 ```bash
@@ -211,6 +235,7 @@ python scripts/make_figures.py      # writes assets/*.png from results/*.csv
 ShawafObjectTracking/
 ├── mot_pipeline.py                 # detection cache, CMC, tracker adapters, post-processing, TrackEval wrapper
 ├── notebooks/trackingall.ipynb     # end-to-end Kaggle notebook
+├── shawaf_hybrid/                 # ShawafHybrid tracker: code, notebook, design notes, tests, results
 ├── configs/tuned_thresholds.json   # thresholds selected on the first half
 ├── results/
 │   ├── mot_val_half.csv            # combined metrics (default / tuned / tuned+interp)
