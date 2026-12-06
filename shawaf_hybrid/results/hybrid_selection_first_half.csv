@@ -1,0 +1,40 @@
+dataset,round,part,setting,HOTA,gain,accepted
+MOT17,0,base (= CAT),,67.3237,0.0,True
+MOT17,1,hmiou,"{'hmiou': True, 'iou_threshold': 0.05}",67.0003,-0.3234,False
+MOT17,1,hmiou,"{'hmiou': True, 'iou_threshold': 0.1}",67.3434,0.0197,False
+MOT17,1,hmiou,"{'hmiou': True, 'iou_threshold': 0.15}",67.5952,0.2715,True
+MOT17,1,conf_cost,{'conf_cost': 0.05},67.1729,-0.1508,False
+MOT17,1,conf_cost,{'conf_cost': 0.1},67.25,-0.0737,False
+MOT17,1,cmc_full,{'cmc_full': True},67.2499,-0.0738,False
+MOT17,1,gate_first,{'gate_first': True},66.8545,-0.4692,False
+MOT17,1,recover_del,"{'recover_del': True, 'recover_iou': 0.5}",64.953,-2.3707,False
+MOT17,1,recover_del,"{'recover_del': True, 'recover_iou': 0.6}",65.8622,-1.4615,False
+MOT17,1,out_gate,{'out_gate': 0.2},67.3637,0.04,False
+MOT17,1,out_gate,{'out_gate': 0.3},67.3012,-0.0225,False
+MOT17,2,conf_cost,{'conf_cost': 0.05},67.6012,0.006,False
+MOT17,2,conf_cost,{'conf_cost': 0.1},67.4943,-0.1009,False
+MOT17,2,cmc_full,{'cmc_full': True},67.6345,0.0394,False
+MOT17,2,gate_first,{'gate_first': True},67.7527,0.1575,True
+MOT17,2,recover_del,"{'recover_del': True, 'recover_iou': 0.5}",65.232,-2.3632,False
+MOT17,2,recover_del,"{'recover_del': True, 'recover_iou': 0.6}",65.9732,-1.622,False
+MOT17,2,out_gate,{'out_gate': 0.2},67.6577,0.0625,False
+MOT17,2,out_gate,{'out_gate': 0.3},67.5464,-0.0488,False
+MOT17,3,conf_cost,{'conf_cost': 0.05},67.6676,-0.0851,False
+MOT17,3,conf_cost,{'conf_cost': 0.1},67.6183,-0.1344,False
+MOT17,3,cmc_full,{'cmc_full': True},67.6128,-0.1399,False
+MOT17,3,recover_del,"{'recover_del': True, 'recover_iou': 0.5}",64.9085,-2.8442,False
+MOT17,3,recover_del,"{'recover_del': True, 'recover_iou': 0.6}",65.6885,-2.0642,False
+MOT17,3,out_gate,{'out_gate': 0.2},67.8085,0.0558,False
+MOT17,3,out_gate,{'out_gate': 0.3},67.7158,-0.0369,False
+MOT20,0,base (= CAT),,74.1642,0.0,True
+MOT20,1,hmiou,"{'hmiou': True, 'iou_threshold': 0.2}",74.1141,-0.0501,False
+MOT20,1,hmiou,"{'hmiou': True, 'iou_threshold': 0.25}",74.1382,-0.026,False
+MOT20,1,hmiou,"{'hmiou': True, 'iou_threshold': 0.3}",73.8507,-0.3135,False
+MOT20,1,conf_cost,{'conf_cost': 0.05},73.6742,-0.4901,False
+MOT20,1,conf_cost,{'conf_cost': 0.1},73.567,-0.5972,False
+MOT20,1,cmc_full,{'cmc_full': True},74.147,-0.0172,False
+MOT20,1,gate_first,{'gate_first': True},74.0907,-0.0736,False
+MOT20,1,recover_del,"{'recover_del': True, 'recover_iou': 0.5}",71.2966,-2.8677,False
+MOT20,1,recover_del,"{'recover_del': True, 'recover_iou': 0.6}",72.4571,-1.7072,False
+MOT20,1,out_gate,{'out_gate': 0.2},74.1654,0.0012,False
+MOT20,1,out_gate,{'out_gate': 0.3},74.1468,-0.0174,False
