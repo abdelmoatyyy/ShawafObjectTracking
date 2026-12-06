@@ -1,0 +1,124 @@
+{
+  "ByteTrack": {
+    "MOT17": {
+      "track_thresh": 0.5,
+      "match_thresh": 0.9,
+      "track_buffer": 30,
+      "min_conf": 0.1,
+      "nms": 0.7
+    },
+    "MOT20": {
+      "track_thresh": 0.6,
+      "match_thresh": 0.7,
+      "track_buffer": 30,
+      "min_conf": 0.1,
+      "nms": 0.7
+    }
+  },
+  "TrackTrack": {
+    "MOT17": {
+      "det_thr": 0.5,
+      "init_thr": 0.6,
+      "match_thr": 0.65,
+      "tai_thr": 0.55,
+      "penalty_p": 0.2,
+      "penalty_q": 0.4,
+      "reduce_step": 0.05,
+      "min_len": 3,
+      "min_conf": 0.1,
+      "nms": 0.8,
+      "nms_del": 0.95
+    },
+    "MOT20": {
+      "det_thr": 0.6,
+      "init_thr": 0.6,
+      "match_thr": 0.55,
+      "tai_thr": 0.55,
+      "penalty_p": 0.2,
+      "penalty_q": 0.4,
+      "reduce_step": 0.05,
+      "min_len": 3,
+      "min_conf": 0.1,
+      "nms": 0.8,
+      "nms_del": 0.95
+    }
+  },
+  "CAT": {
+    "MOT17": {
+      "tc_threshold": 0.2,
+      "match_scale": 0.55,
+      "iou_threshold": 0.15,
+      "max_age": 75,
+      "min_conf": 0.1,
+      "nms": 0.7
+    },
+    "MOT20": {
+      "tc_threshold": 0.3,
+      "match_scale": 0.4,
+      "iou_threshold": 0.3,
+      "max_age": 75,
+      "min_conf": 0.1,
+      "nms": 0.7
+    }
+  },
+  "BoT-SORT": {
+    "MOT17": {
+      "track_high_thresh": 0.5,
+      "track_low_thresh": 0.1,
+      "new_track_thresh": 0.6,
+      "match_thresh": 0.8,
+      "track_buffer": 30,
+      "proximity_thresh": 0.5,
+      "appearance_thresh": 0.25,
+      "min_conf": 0.1,
+      "nms": 0.7
+    },
+    "MOT20": {
+      "track_high_thresh": 0.5,
+      "track_low_thresh": 0.1,
+      "new_track_thresh": 0.6,
+      "match_thresh": 0.7,
+      "track_buffer": 30,
+      "proximity_thresh": 0.5,
+      "appearance_thresh": 0.25,
+      "min_conf": 0.1,
+      "nms": 0.7
+    }
+  },
+  "Hybrid": {
+    "MOT17": {
+      "tc_threshold": 0.2,
+      "match_scale": 0.55,
+      "iou_threshold": 0.15,
+      "max_age": 75,
+      "min_conf": 0.1,
+      "nms": 0.7,
+      "hmiou": true,
+      "conf_cost": 0.0,
+      "cmc_full": false,
+      "gate_first": true,
+      "recover_del": false,
+      "recover_iou": 0.5,
+      "recover_score": 0.3,
+      "nms_del": 0.95,
+      "out_gate": 0.25
+    },
+    "MOT20": {
+      "tc_threshold": 0.3,
+      "match_scale": 0.4,
+      "iou_threshold": 0.3,
+      "max_age": 75,
+      "min_conf": 0.1,
+      "nms": 0.7,
+      "hmiou": false,
+      "conf_cost": 0.0,
+      "cmc_full": false,
+      "gate_first": false,
+      "recover_del": false,
+      "recover_iou": 0.5,
+      "recover_score": 0.3,
+      "nms_del": 0.95,
+      "out_gate": 0.25
+    }
+  }
+}
