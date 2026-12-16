@@ -1,0 +1,16 @@
+clip,pipeline,FPS (measured),ms/frame,ReID crops/frame,ReID calls/frame,CUDA graphs
+MOT17-04,"motion only, 1 GPU",50.9,19.6,0,0,False
+MOT17-04,"motion only, 2 GPUs overlapped",66.2,15.1,0,0,False
+MOT17-04,"ReID V2 path (eager, per-step requests), 1 GPU",6.0,167.1,12.0,1.07,False
+MOT17-04,"ReID V3 path (graphs, 1 request/frame), 1 GPU",25.4,39.3,13.7,1.02,True
+MOT17-04,"ReID V3 path, 2 GPUs overlapped",28.3,35.4,13.7,1.02,True
+MOT17-13,"motion only, 1 GPU",51.7,19.3,0,0,False
+MOT17-13,"motion only, 2 GPUs overlapped",66.7,15.0,0,0,False
+MOT17-13,"ReID V2 path (eager, per-step requests), 1 GPU",18.6,53.6,2.3,1.04,False
+MOT17-13,"ReID V3 path (graphs, 1 request/frame), 1 GPU",36.2,27.6,3.4,0.95,True
+MOT17-13,"ReID V3 path, 2 GPUs overlapped",42.1,23.8,3.4,0.95,True
+MOT20-05,"motion only, 1 GPU",31.2,32.0,0,0,False
+MOT20-05,"motion only, 2 GPUs overlapped",52.0,19.2,0,0,False
+MOT20-05,"ReID V2 path (eager, per-step requests), 1 GPU",1.3,780.7,125.4,2.18,False
+MOT20-05,"ReID V3 path (graphs, 1 request/frame), 1 GPU",5.2,191.1,125.5,1.01,True
+MOT20-05,"ReID V3 path, 2 GPUs overlapped",5.4,185.1,125.5,1.01,True

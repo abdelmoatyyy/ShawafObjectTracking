@@ -1,0 +1,17 @@
+crops per call,mode,ms per call,crops/s
+1,eager,18.96,53
+1,CUDA graphs,5.36,187
+4,eager,18.83,212
+4,CUDA graphs,5.42,738
+8,eager,19.38,413
+8,CUDA graphs,8.86,903
+16,eager,19.87,805
+16,CUDA graphs,16.98,942
+32,eager,33.36,959
+32,CUDA graphs,33.43,957
+64,eager,65.31,980
+64,CUDA graphs,65.62,975
+128,eager,130.68,979
+128,CUDA graphs,131.8,971
+256,eager,263.22,973
+256,CUDA graphs,268.21,954
