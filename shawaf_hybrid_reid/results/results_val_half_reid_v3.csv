@@ -1,0 +1,7 @@
+dataset,tracker,mode,IDSW (Version 2),IDSW (Version 3),feat/det (Version 3),ReID calls/frame (Version 3)
+MOT17,ShawafHybrid reid,online,151,151,0.27,1.01
+MOT17,ShawafHybrid reid,offline,126,126,0.27,1.01
+MOT17,ShawafHybrid reid+stitch,offline,126,126,0.27,1.01
+MOT20,ShawafHybrid reid,online,797,795,0.48,1.01
+MOT20,ShawafHybrid reid,offline,736,734,0.48,1.01
+MOT20,ShawafHybrid reid+stitch,offline,722,720,0.48,1.01

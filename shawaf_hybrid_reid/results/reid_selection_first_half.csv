@@ -1,0 +1,37 @@
+dataset,stage,part,setting,HOTA,AssA,IDF1,MOTA,IDSW,feat_per_det,feat_per_frame,relinked,accepted
+MOT17,base,motion only,,67.7527,72.5261,79.4169,73.0238,203,0.0,0.0,0,True
+MOT17,base,"features, no parts",,67.7527,72.5261,79.4169,73.0238,203,0.409,13.5973,0,True
+MOT17,round 1,app_veto,{'app_veto': 0.617},66.6764,71.8523,78.9895,70.8145,328,0.5836,19.4008,0,False
+MOT17,round 1,app_veto,{'app_veto': 0.672},64.6857,68.7854,75.8048,69.2404,476,0.5875,19.5329,0,False
+MOT17,round 1,app_w,{'app_w': 0.2},67.9488,72.9222,80.0901,73.0512,202,0.5829,19.3805,0,False
+MOT17,round 1,app_w,{'app_w': 0.4},67.7048,72.598,80.2679,72.95,202,0.583,19.3835,0,False
+MOT17,round 1,relink,"{'relink': True, 'relink_sim': 0.49}",67.7529,72.6649,79.5905,73.0633,183,0.4137,13.7542,79,True
+MOT17,round 1,relink,"{'relink': True, 'relink_sim': 0.657}",68.03,73.1029,79.9948,73.0375,196,0.4136,13.7512,21,False
+MOT17,round 2,app_veto,{'app_veto': 0.617},66.9534,72.7446,79.7662,70.4798,235,0.5868,19.5088,362,False
+MOT17,round 2,app_veto,{'app_veto': 0.672},66.4889,72.8342,79.4829,69.2885,239,0.5874,19.5288,630,False
+MOT17,round 2,app_w,{'app_w': 0.2},67.9885,73.1895,80.1875,72.9551,185,0.5842,19.4208,79,False
+MOT17,round 2,app_w,{'app_w': 0.4},67.5522,72.3676,80.1155,72.8916,187,0.585,19.4501,65,False
+MOT17,speed,feature schedule,"{'emb_every': 1, 'ambig_margin': 0.15}",67.7529,72.6649,79.5905,73.0633,183,0.4137,13.7542,79,False
+MOT17,speed,feature schedule,"{'emb_every': 1, 'ambig_margin': 0.08}",67.7529,72.6649,79.5905,73.0633,183,0.4137,13.7542,79,False
+MOT17,speed,feature schedule,"{'emb_every': 3, 'ambig_margin': 0.15}",67.9084,72.9454,79.7605,73.0753,185,0.1531,5.0903,69,True
+MOT17,speed,feature schedule,"{'emb_every': 3, 'ambig_margin': 0.08}",67.9084,72.9454,79.7605,73.0753,185,0.1531,5.0903,69,False
+MOT17,speed,feature schedule,"{'emb_every': 5, 'ambig_margin': 0.15}",67.8616,72.9499,79.6755,72.9259,190,0.0982,3.2653,70,False
+MOT17,speed,feature schedule,"{'emb_every': 5, 'ambig_margin': 0.08}",67.8616,72.9499,79.6755,72.9259,190,0.0982,3.2653,70,False
+MOT20,base,motion only,,74.1642,73.2745,88.4635,88.9487,513,0.0,0.0,0,True
+MOT20,base,"features, no parts",,74.1642,73.2745,88.4635,88.9487,513,0.5821,83.1198,0,True
+MOT20,round 1,app_veto,{'app_veto': 0.549},71.6368,70.1157,84.8992,86.3097,1013,0.8539,121.9371,0,False
+MOT20,round 1,app_veto,{'app_veto': 0.609},68.3428,65.2195,80.0422,84.1272,1483,0.8567,122.3331,0,False
+MOT20,round 1,app_w,{'app_w': 0.2},74.5328,73.8665,89.0171,89.0835,456,0.8529,121.797,0,False
+MOT20,round 1,app_w,{'app_w': 0.4},74.5699,73.9863,89.0579,89.0755,445,0.8531,121.8273,0,True
+MOT20,round 1,relink,"{'relink': True, 'relink_sim': 0.499}",73.9507,72.9366,88.2828,88.9252,457,0.5833,83.2975,158,False
+MOT20,round 1,relink,"{'relink': True, 'relink_sim': 0.635}",74.2203,73.3674,88.6209,88.9724,487,0.5833,83.2979,42,False
+MOT20,round 2,app_veto,{'app_veto': 0.549},71.6765,70.1438,84.8887,86.4579,1054,0.854,121.9494,0,False
+MOT20,round 2,app_veto,{'app_veto': 0.609},68.3867,65.3154,80.1127,84.2039,1518,0.8565,122.3156,0,False
+MOT20,round 2,relink,"{'relink': True, 'relink_sim': 0.499}",74.306,73.5387,88.8727,88.9976,418,0.8532,121.8387,119,False
+MOT20,round 2,relink,"{'relink': True, 'relink_sim': 0.635}",74.5819,74.0101,89.1282,89.0758,434,0.8541,121.9675,18,False
+MOT20,speed,feature schedule,"{'emb_every': 1, 'ambig_margin': 0.15}",74.5699,73.9863,89.0579,89.0755,445,0.8531,121.8273,0,False
+MOT20,speed,feature schedule,"{'emb_every': 1, 'ambig_margin': 0.08}",74.539,73.9243,88.9934,89.0598,447,0.805,114.9615,0,False
+MOT20,speed,feature schedule,"{'emb_every': 3, 'ambig_margin': 0.15}",74.6016,74.018,89.059,89.0895,457,0.612,87.3914,0,False
+MOT20,speed,feature schedule,"{'emb_every': 3, 'ambig_margin': 0.08}",74.594,73.9992,89.0369,89.0941,451,0.47,67.1216,0,True
+MOT20,speed,feature schedule,"{'emb_every': 5, 'ambig_margin': 0.15}",74.5605,73.9279,89.0319,89.0764,460,0.5639,80.5278,0,False
+MOT20,speed,feature schedule,"{'emb_every': 5, 'ambig_margin': 0.08}",74.5458,73.8952,89.0045,89.0837,456,0.4025,57.4724,0,False
