@@ -157,6 +157,29 @@ protocol as the tables above.
 
 Full results, the selection log, FastCMC checks and latency tables: [`shawaf_hybrid/README.md`](shawaf_hybrid/README.md).
 
+## ShawafHybrid + ReID (fewer ID switches)
+
+<sub>Everything for this version lives in [`shawaf_hybrid_reid/`](shawaf_hybrid_reid): code, both Kaggle notebooks (Version 2 full run, Version 4 fast version), tests and results.</sub>
+
+ShawafHybrid with the ReID team's **OSNet-AIN x1.0** model (from the
+[`reid-loss-study-live`](https://huggingface.co/buckets/reid-research-hub/reid-loss-study-live) bucket) added where the
+motion match is in doubt. Appearance enters ambiguous matches, relinks lost tracks (MOT17) and, offline, stitches
+broken tracklets. Every part and threshold is chosen on the first half, aimed at ID switches; with all parts off the
+tracker gives exactly the motion-only tracks.
+
+| Val-half, online | HOTA ↑ | AssA ↑ | IDF1 ↑ | IDSW ↓ |
+|---|---:|---:|---:|---:|
+| MOT17 · ShawafHybrid | 66.86 | 72.13 | 77.93 | 171 |
+| MOT17 · **ShawafHybrid + ReID** | **66.97** | **72.40** | **78.33** | **151 (−12%)** |
+| MOT20 · ShawafHybrid | 72.24 | 71.34 | 86.46 | 915 |
+| MOT20 · **ShawafHybrid + ReID** | **73.03** | **72.70** | **87.47** | **797 (−13%)** |
+
+- **Offline** (interpolation + stitching): MOT17 IDSW 149 → 126; MOT20 821 → 722 with **73.36 HOTA** and 87.91 IDF1.
+- **Live speed** (T4, Version 4 path, 2 GPUs): 28 FPS on MOT17-04 and 42 FPS on MOT17-13. Crowded MOT20-05 drops to
+  about 5 FPS, because about 125 people per frame need features; there, use ReID offline or motion-only live.
+
+Full results, selection log, calibration and latency tables: [`shawaf_hybrid_reid/README.md`](shawaf_hybrid_reid/README.md).
+
 ## Installation
 
 ```bash
@@ -236,6 +259,7 @@ ShawafObjectTracking/
 ├── mot_pipeline.py                 # detection cache, CMC, tracker adapters, post-processing, TrackEval wrapper
 ├── notebooks/trackingall.ipynb     # end-to-end Kaggle notebook
 ├── shawaf_hybrid/                 # ShawafHybrid tracker: code, notebook, design notes, tests, results
+├── shawaf_hybrid_reid/            # ShawafHybrid + ReID: code, notebooks (Version 2, Version 4), tests, results
 ├── configs/tuned_thresholds.json   # thresholds selected on the first half
 ├── results/
 │   ├── mot_val_half.csv            # combined metrics (default / tuned / tuned+interp)
@@ -250,7 +274,7 @@ ShawafObjectTracking/
 ## Limitations
 
 - The evaluation uses the MOT train half-split, not the official test server, so the numbers are not directly comparable to leaderboard entries.
-- ReID is disabled in every tracker, so the comparison is purely motion- and IoU-based.
+- ReID is disabled in every tracker of the main comparison, so it is purely motion- and IoU-based; ReID is used only in [`shawaf_hybrid_reid/`](shawaf_hybrid_reid).
 - CMC uses CPU sparse optical flow (~22 to 27 ms per frame), which is the main end-to-end bottleneck. A GPU or pre-computed CMC removes most of that cost.
 - Latency was measured on a Kaggle T4 at batch 1. Other hardware will differ.
 
